@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Premium Windows Alarm</title>
+    <!-- FontAwesome for Premium Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Main Style Sheet -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body data-theme="deep-space">
+
+    <!-- Main Container -->
+    <div class="app-container">
+        
+        <!-- Header -->
+        <header class="app-header">
+            <div class="logo-section">
+                <i class="fa-solid fa-clock logo-icon"></i>
+                <h1 class="logo-text" id="logo-title">Chronos</h1>
+            </div>
+            
+            <nav class="nav-tabs">
+                <button class="tab-btn active" data-tab="alarm-panel" id="nav-alarm">
+                    <i class="fa-solid fa-bell"></i> <span class="tab-label" data-key="tab-alarm">알람</span>
+                </button>
+                <button class="tab-btn" data-tab="timer-panel" id="nav-timer">
+                    <i class="fa-solid fa-hourglass-half"></i> <span class="tab-label" data-key="tab-timer">타이머</span>
+                </button>
+                <button class="tab-btn" data-tab="stopwatch-panel" id="nav-stopwatch">
+                    <i class="fa-solid fa-stopwatch"></i> <span class="tab-label" data-key="tab-stopwatch">스톱워치</span>
+                </button>
+                <button class="tab-btn" data-tab="settings-panel" id="nav-settings">
+                    <i class="fa-solid fa-gear"></i> <span class="tab-label" data-key="tab-settings">설정</span>
+                </button>
+            </nav>
+        </header>
+
+        <!-- Content Area -->
+        <main class="app-content">
+            
+            <!-- ALARM PANEL -->
+            <section id="alarm-panel" class="tab-panel active">
+                <div class="alarms-panel-layout">
+                    <!-- Left: Hero Clock & Status -->
+                    <div class="quick-status-card">
+                        <!-- Custom Hero Ticking Clock -->
+                        <div class="clock-hero-card">
+                            <div class="clock-progress-container">
+                                <svg class="clock-svg">
+                                    <circle cx="130" cy="130" r="120" class="clock-ring-bg"></circle>
+                                    <circle cx="130" cy="130" r="120" class="clock-ring-progress" id="clock-seconds-ring"></circle>
+                                </svg>
+                                <div class="clock-time-display">
+                                    <div class="digital-time" id="clock-time">12:00:00</div>
+                                    <div class="time-ampm" id="clock-ampm">PM</div>
+                                </div>
+                            </div>
+                            <div class="digital-date" id="clock-date">2026년 5월 28일 목요일</div>
+                        </div>
+
+                        <!-- Next Alarm Highlight -->
+                        <div class="next-alarm-display">
+                            <span class="next-alarm-title" data-key="next-alarm-title">가장 빠른 알람</span>
+                            <span class="next-alarm-time" id="next-alarm-time">- - : - -</span>
+                            <span class="next-alarm-countdown" id="next-alarm-countdown" data-key="no-active-alarms">설정된 활성 알람이 없습니다.</span>
+                        </div>
+                    </div>
+
+                    <!-- Right: Alarms List & Add Form -->
+                    <div class="quick-status-card">
+                        <!-- Alarm List -->
+                        <h2 class="section-title">
+                            <i class="fa-solid fa-list-ul"></i>
+                            <span data-key="alarm-list-header">내 알람 목록</span>
+                        </h2>
+                        
+                        <div class="alarm-list-container" id="alarm-list">
+                            <!-- Injected dynamically by JS -->
+                            <div class="empty-alarm-state">
+                                <i class="fa-solid fa-bell-slash"></i>
+                                <span data-key="empty-alarms">저장된 알람이 없습니다. 우측 폼에서 추가해 보세요.</span>
+                            </div>
+                        </div>
+
+                        <!-- Add Alarm Form -->
+                        <div class="alarm-form-card">
+                            <div class="time-picker-grid">
+                                <div class="form-group">
+                                    <label class="form-label" data-key="label-hour">시간 (시)</label>
+                                    <input type="number" min="0" max="23" placeholder="08" class="time-input" id="form-hour">
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label" data-key="label-minute">분</label>
+                                    <input type="number" min="0" max="59" placeholder="30" class="time-input" id="form-minute">
+                                </div>
+                            </div>
+
+                            <!-- Day Selector (Repeat) -->
+                            <div class="form-group">
+                                <label class="form-label" data-key="label-repeat">반복 요일</label>
+                                <div class="day-selector">
+                                    <label class="day-checkbox-label">
+                                        <input type="checkbox" value="0" class="day-checkbox">
+                                        <span class="day-tile" data-key="day-sun">일</span>
+                                    </label>
+                                    <label class="day-checkbox-label">
+                                        <input type="checkbox" value="1" class="day-checkbox">
+                                        <span class="day-tile" data-key="day-mon">월</span>
+                                    </label>
+                                    <label class="day-checkbox-label">
+                                        <input type="checkbox" value="2" class="day-checkbox">
+                                        <span class="day-tile" data-key="day-tue">화</span>
+                                    </label>
+                                    <label class="day-checkbox-label">
+                                        <input type="checkbox" value="3" class="day-checkbox">
+                                        <span class="day-tile" data-key="day-wed">수</span>
+                                    </label>
+                                    <label class="day-checkbox-label">
+                                        <input type="checkbox" value="4" class="day-checkbox">
+                                        <span class="day-tile" data-key="day-thu">목</span>
+                                    </label>
+                                    <label class="day-checkbox-label">
+                                        <input type="checkbox" value="5" class="day-checkbox">
+                                        <span class="day-tile" data-key="day-fri">금</span>
+                                    </label>
+                                    <label class="day-checkbox-label">
+                                        <input type="checkbox" value="6" class="day-checkbox">
+                                        <span class="day-tile" data-key="day-sat">토</span>
+                                    </label>
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label class="form-label" data-key="label-name">알람 이름</label>
+                                <input type="text" placeholder="기상 알람" class="text-input" id="form-label" maxlength="20">
+                            </div>
+
+                            <div class="form-group">
+                                <label class="form-label" data-key="label-sound">벨소리</label>
+                                <select class="select-input" id="form-sound">
+                                    <option value="classic" data-key="sound-classic">클래식 전자음</option>
+                                    <option value="chime" data-key="sound-chime">부드러운 벨소리</option>
+                                    <option value="siren" data-key="sound-siren">사이렌 경고음</option>
+                                    <option value="digital" data-key="sound-digital">디지털 신호음</option>
+                                </select>
+                            </div>
+
+                            <button class="btn-primary" id="add-alarm-btn">
+                                <i class="fa-solid fa-plus"></i> <span data-key="btn-add-alarm">알람 추가하기</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- TIMER PANEL -->
+            <section id="timer-panel" class="tab-panel">
+                <div class="timer-container">
+                    <div class="timer-circle">
+                        <svg class="clock-svg">
+                            <circle cx="140" cy="140" r="130" class="clock-ring-bg"></circle>
+                            <circle cx="140" cy="140" r="130" class="clock-ring-progress" id="timer-seconds-ring"></circle>
+                        </svg>
+                        
+                        <!-- Running Display -->
+                        <div class="timer-display" id="timer-run-display">00:00:00</div>
+                        
+                        <!-- Setup Selectors (Hidden when running) -->
+                        <div class="timer-setting-selector" id="timer-setup-selector">
+                            <input type="number" min="0" max="99" value="00" class="timer-scroll-val" id="timer-hour-input" placeholder="00">
+                            <span class="timer-colon">:</span>
+                            <input type="number" min="0" max="59" value="05" class="timer-scroll-val" id="timer-minute-input" placeholder="00">
+                            <span class="timer-colon">:</span>
+                            <input type="number" min="0" max="59" value="00" class="timer-scroll-val" id="timer-second-input" placeholder="00">
+                        </div>
+                    </div>
+
+                    <!-- Presets Grid -->
+                    <div class="presets-grid" id="timer-presets" style="width: 100%; max-width: 380px;">
+                        <button class="preset-btn" data-sec="60">1m <span data-key="timer-preset-sub">1분 타이머</span></button>
+                        <button class="preset-btn" data-sec="300">5m <span data-key="timer-preset-sub">5분 타이머</span></button>
+                        <button class="preset-btn" data-sec="600">10m <span data-key="timer-preset-sub">10분 타이머</span></button>
+                        <button class="preset-btn" data-sec="1800">30m <span data-key="timer-preset-sub">30분 타이머</span></button>
+                    </div>
+
+                    <div class="timer-control-grid">
+                        <button class="timer-btn start" id="timer-start-btn">
+                            <i class="fa-solid fa-play"></i> <span data-key="btn-start">시작</span>
+                        </button>
+                        <button class="timer-btn" id="timer-reset-btn">
+                            <i class="fa-solid fa-rotate-left"></i> <span data-key="btn-reset">초기화</span>
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- STOPWATCH PANEL -->
+            <section id="stopwatch-panel" class="tab-panel">
+                <div class="stopwatch-container">
+                    <div class="stopwatch-display" id="stopwatch-display">00:00:00<span>.00</span></div>
+                    
+                    <div class="timer-control-grid">
+                        <button class="timer-btn start" id="stopwatch-start-btn">
+                            <i class="fa-solid fa-play"></i> <span data-key="btn-start">시작</span>
+                        </button>
+                        <button class="timer-btn" id="stopwatch-lap-btn" disabled>
+                            <i class="fa-solid fa-flag"></i> <span data-key="btn-lap">랩 타임</span>
+                        </button>
+                        <button class="timer-btn" id="stopwatch-reset-btn">
+                            <i class="fa-solid fa-rotate-left"></i> <span data-key="btn-reset">초기화</span>
+                        </button>
+                    </div>
+
+                    <!-- Lap List -->
+                    <div class="lap-list" id="stopwatch-lap-list">
+                        <!-- Lap items added dynamically -->
+                    </div>
+                </div>
+            </section>
+
+            <!-- SETTINGS PANEL -->
+            <section id="settings-panel" class="tab-panel">
+                <div class="settings-grid">
+                    <!-- General Settings -->
+                    <div class="settings-card">
+                        <h3 class="settings-card-title">
+                            <i class="fa-solid fa-globe"></i>
+                            <span data-key="settings-general">일반 설정</span>
+                        </h3>
+                        
+                        <div class="form-group">
+                            <label class="form-label" data-key="settings-lang">기본 언어</label>
+                            <select class="select-input" id="setting-language">
+                                <option value="ko">한국어 (Korean)</option>
+                                <option value="en">English</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label" data-key="settings-volume">경보 알림 음량</label>
+                            <div class="volume-slider-container">
+                                <i class="fa-solid fa-volume-high" id="volume-icon"></i>
+                                <input type="range" min="0" max="100" value="80" class="range-slider" id="setting-volume">
+                                <span style="min-width: 32px; text-align: right;" id="volume-value">80%</span>
+                            </div>
+                        </div>
+
+                        <button class="timer-btn" id="test-audio-btn" style="width: 100%; margin-top: 10px;">
+                            <i class="fa-solid fa-music"></i> <span data-key="btn-test-sound">벨소리 테스트</span>
+                        </button>
+                    </div>
+
+                    <!-- Visual Settings (Themes) -->
+                    <div class="settings-card">
+                        <h3 class="settings-card-title">
+                            <i class="fa-solid fa-palette"></i>
+                            <span data-key="settings-theme">테마 설정</span>
+                        </h3>
+
+                        <div class="theme-options">
+                            <button class="theme-option-btn active" data-theme-val="deep-space">
+                                <div class="theme-dot"></div>
+                                <span data-key="theme-deep">Deep Space</span>
+                            </button>
+                            <button class="theme-option-btn" data-theme-val="midnight">
+                                <div class="theme-dot"></div>
+                                <span data-key="theme-midnight">Midnight</span>
+                            </button>
+                            <button class="theme-option-btn" data-theme-val="aurora">
+                                <div class="theme-dot"></div>
+                                <span data-key="theme-aurora">Aurora</span>
+                            </button>
+                            <button class="theme-option-btn" data-theme-val="sunset">
+                                <div class="theme-dot"></div>
+                                <span data-key="theme-sunset">Sunset</span>
+                            </button>
+                        </div>
+
+                        <div class="info-row" style="margin-top: 24px;">
+                            <span data-key="settings-version">버전 정보</span>
+                            <span>v1.0.0 (Fluent)</span>
+                        </div>
+                        <div class="info-row">
+                            <span data-key="settings-audio-engine">오디오 합성 엔진</span>
+                            <span>Web Audio Synth API</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+    <!-- Active Alarm Modal Overlay -->
+    <div class="alarm-overlay" id="trigger-overlay">
+        <div class="alarm-modal">
+            <div class="alarm-ring-icon">
+                <i class="fa-solid fa-bell"></i>
+            </div>
+            
+            <div style="display: flex; flex-direction: column; gap: 8px;">
+                <div class="alarm-trigger-time" id="trigger-time">08:30</div>
+                <div class="alarm-trigger-label" id="trigger-label">기상 알람</div>
+            </div>
+
+            <div class="overlay-btn-grid">
+                <button class="overlay-btn btn-snooze" id="trigger-snooze-btn">
+                    <span data-key="btn-snooze">5분 다시 알림</span>
+                </button>
+                <button class="overlay-btn btn-dismiss" id="trigger-dismiss-btn">
+                    <span data-key="btn-dismiss">알람 해제</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Logic Script -->
+    <script src="app.js"></script>
+</body>
+</html>
